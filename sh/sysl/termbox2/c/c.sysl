@@ -213,7 +213,7 @@ c const
 // ## Starting and stopping
 
 extern "tb_init" init() -> int
-extern "tb_init_file" init_file(path: *u8) -> int
+extern "tb_init_file" init_file(path: *const u8) -> int
 extern "tb_init_fd" init_fd(fd: int) -> int
 extern "tb_init_rwfd" init_rwfd(rfd: int, wfd: int) -> int
 // `shutdown` is the shim, which turns bracketed paste off before termbox restores the terminal.
@@ -278,6 +278,6 @@ extern "sysl_tb_peek_event" peek_event(timeout_ms: int, t: *int, m: *int, k: *in
 extern "sysl_tb_cell_codepoints" cell_codepoints(x: int, y: int, back: int, out: *u32, cap: usize,
                                                  out_n: *usize) -> int
 
-extern "sysl_tb_send" send(buf: *u8, n: usize) -> int
+extern "sysl_tb_send" send(buf: *const u8, n: usize) -> int
 
-extern "sysl_tb_print" print_ex(x: int, y: int, fg: u64, bg: u64, s: *u8, out_w: *u64) -> int
+extern "sysl_tb_print" print_ex(x: int, y: int, fg: u64, bg: u64, s: *const u8, out_w: *u64) -> int

@@ -52,7 +52,7 @@ import sysl.text.{Search, from_utf8_lossy, grapheme_columns, repeat}
 // So the tests set it, to a name termbox carries built-in capabilities for. `setenv` is POSIX and
 // this package already requires POSIX; it is named here rather than in the binding because a library
 // has no business changing its consumer's environment.
-extern "setenv" c_setenv(name: *u8, value: *u8, overwrite: int) -> int
+extern "setenv" c_setenv(name: *const u8, value: *const u8, overwrite: int) -> int
 
 private with_term() = c_setenv(c"TERM", c"xterm", 1)
 
@@ -443,7 +443,7 @@ the_version_is_termboxs_own() =
 // terminal. `openpty` makes one with the size given, so these tests draw for real: the back buffer is
 // read back with `cluster_at`, and the bytes termbox writes are read from the master end.
 
-extern "openpty" c_openpty(master: *int, slave: *int, name: *u8, termp: *u8, winp: *u16) -> int
+extern "openpty" c_openpty(master: *int, slave: *int, name: *u8, termp: *const u8, winp: *const u16) -> int
 extern "close" c_close(fd: int) -> int
 extern "read" c_read(fd: int, buf: *u8, n: usize) -> isize
 
@@ -636,7 +636,7 @@ the_cluster_calls_report_out_of_bounds_and_not_init() =
 // emulator writes it, and the events termbox makes of it are read back with `poll_event`. termbox reads
 // at most 64 bytes at a time, so anything longer arrives in several reads whatever the test does.
 
-extern "write" c_write(fd: int, buf: *u8, n: usize) -> isize
+extern "write" c_write(fd: int, buf: *const u8, n: usize) -> isize
 
 private val OPEN = "\u{1b}[200~"
 private val CLOSE = "\u{1b}[201~"
