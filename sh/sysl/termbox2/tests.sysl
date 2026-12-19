@@ -481,7 +481,7 @@ end screen
 // wait ends, and the restore may report a hung-up terminal, which is not what any test is about.
 private leave(p: Pty)
     c_close(p.master)
-    shutdown()
+    val _ = shutdown()
     c_close(p.slave)
 
 @test
