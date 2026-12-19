@@ -1,9 +1,10 @@
 module sh.sysl.termbox2
 @tests
 
+import sh.sysl.termbox2.c
 import sysl.buf.{Buf, buf}
 import sysl.fs.{make_temp_dir, read_text, remove_dir_all, write_text}
-import sysl.text.{Search, from_utf8_lossy, grapheme_columns, repeat}
+import sysl.text.{Search, from_cstring, from_utf8_lossy, grapheme_columns, repeat}
 
 // What this binding claims, run by `sysl test .`.
 //
@@ -436,6 +437,14 @@ the_version_is_termboxs_own() =
     assert(version() != "", "termbox names its version")
     assert(version() != "unknown", "and it is not this binding's fallback")
     assert(version().contains("2."), "the vendored header is a termbox 2")
+
+// Both return `const char *`, so the raw calls are `*const u8` and feed `from_cstring` as they are.
+@test
+the_raw_strings_are_const() =
+    val v: *const u8 = c.version()
+    val e: *const u8 = c.strerror(0)
+    assert(from_cstring(v).unwrap().contains("2."))
+    assert(from_cstring(e).unwrap().len > 0)
 
 // -- Grapheme clusters, on a pseudo-terminal -----------------------------------------------------------
 //

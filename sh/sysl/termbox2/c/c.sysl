@@ -251,11 +251,11 @@ extern "tb_set_output_mode" set_output_mode(mode: int) -> int
 
 extern "tb_get_fds" get_fds(tty: *int, resize: *int) -> int
 extern "tb_last_errno" last_errno() -> int
-extern "tb_strerror" strerror(code: int) -> *u8
+extern "tb_strerror" strerror(code: int) -> *const u8
 extern "tb_has_truecolor" has_truecolor() -> int
 extern "tb_has_egc" has_egc() -> int
 extern "tb_attr_width" attr_width() -> int
-extern "tb_version" version() -> *u8
+extern "tb_version" version() -> *const u8
 extern "tb_iswprint" iswprint(ch: u32) -> int
 extern "tb_wcwidth" wcwidth(ch: u32) -> int
 
@@ -268,7 +268,7 @@ extern "tb_wcwidth" wcwidth(ch: u32) -> int
 
 extern "sysl_tb_enable_bracketed_paste" enable_bracketed_paste() -> int
 extern "sysl_tb_disable_bracketed_paste" disable_bracketed_paste() -> int
-extern "sysl_tb_paste_text" paste_text(n: *usize) -> *u8
+extern "sysl_tb_paste_text" paste_text(n: *usize) -> *const u8
 
 extern "sysl_tb_poll_event" poll_event(t: *int, m: *int, k: *int, ch: *u32, w: *int, h: *int,
                                        x: *int, y: *int) -> int

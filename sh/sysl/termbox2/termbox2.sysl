@@ -783,7 +783,7 @@ last_errno() -> int = c.last_errno()
 // termbox's own strings -- `tb_strerror`, `tb_version` -- are ASCII literals in the header, so the
 // fallback is unreachable in practice and is here because a decode that cannot fail still has to say
 // what it would do.
-private from_cstring_or(p: *u8, fallback: string) -> string
+private from_cstring_or(p: *const u8, fallback: string) -> string
     if p == null then
         fallback
     else
